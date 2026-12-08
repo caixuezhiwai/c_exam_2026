@@ -1,0 +1,12 @@
+# C编译产物
+*.exe
+*.o
+*.obj
+build/
+Debug/
+Release/
+# VSCode配置
+.vscode/
+*.log
+# 临时文档
+*.tmp
