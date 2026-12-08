@@ -9,22 +9,28 @@
 学生基于提供的基础源码，结合Git完成分阶段迭代开发，练习结构体、数组、字符串、文件、循环分支、随机数，同时掌握Git版本管理、分支开发、冲突处理、提交规范等工程实践能力。
 
 ## 📦 获取项目材料
-> 所有材料：考核任务书、项目源码`校园生活管家_mini.cpp`、实训报告模板，全部从教师公开仓库克隆获取。
+> 所有材料：考核任务书、项目源码`lifemanage.cpp`、实训报告模板，全部从教师公开仓库克隆获取。
 
 # 克隆教师模板仓库到本地
- 教师仓库地址：https://gitee.com/wang-yuying/2026_c-language/students
+教师仓库地址：https://gitee.com/JuneSnowFly/2026_c.git
 
 ```bash
-git clone https://gitee.com/wang-yuying/2026_c-language.git
+git clone https://gitee.com/JuneSnowFly/2026_c.git
 ```
 
 ### 仓库内文件清单
 ```
-students/
-├─ README.md                # 本说明文档
-├─liftmanage.cpp     # 项目基础源码（初始框架，函数待迭代实现）
-├─ Git考核任务书.docx   # 学生实训考核任务书
-└─ Git版本管理报告模板.docx         # 实训报告书写模板
+2026_c/
+├─ README.md                     # 本说明文档
+├─ README.en.md                  # 英文说明
+├─ .gitignore                    # 忽略编译产物配置
+├─ students/                     # 学生实训材料
+│  ├─ lifemanage.cpp             # 项目基础源码（初始框架，函数待迭代实现）
+│  ├─ Git考核任务书.docx          # 学生实训考核任务书
+│  ├─ Git版本管理报告模板.docx     # 实训报告书写模板
+│  └─ .keep
+└─ template/                     # 预留模板目录
+   └─ .keep
 ```
 
 > ⚠️重要提醒：
@@ -89,7 +95,7 @@ Release/
 ## ✅ 交付物清单（最终提交给老师）
 1. 个人远程Git仓库链接（Gitee/GitHub，教师可克隆访问）
    > 老师会通过克隆你的仓库核验git log、分支历史、冲突记录、提交记录
-2. 完整项目源码（仓库内包含`校园生活管家_mini.cpp`、.gitignore）
+2. 完整项目源码（仓库内包含`lifemanage.cpp`、.gitignore）
 3. 《Git实训报告》，使用老师仓库提供的实训报告模板完成。
 
 ## ❌ 扣分/零分情形
