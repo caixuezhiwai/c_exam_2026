@@ -10,3 +10,4 @@ Release/
 *.log
 # 临时文档
 *.tmp
+~$*
