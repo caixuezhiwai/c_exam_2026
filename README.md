@@ -128,3 +128,6 @@ git reset --hard 提交哈希值 # 版本回退（谨慎使用）
 3. 遇到合并冲突不要直接删除冲突标记，需要手动修改解决冲突后再提交。
 
 ---
+
+个人仓库地址:https://github.com/caixuezhiwai/c_exam_2026.git
+
