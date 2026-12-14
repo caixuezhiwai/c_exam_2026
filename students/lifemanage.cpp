@@ -46,8 +46,7 @@ int main()
     printf("========== 欢迎使用校园生活管家系统 ==========\n");
     
     // 系统登录校验
-   // if(userLogin() == 1)
-    {
+   if(userLogin() == 1)
         // 登录成功，进入系统主循环
         while(1)
         {
@@ -55,12 +54,12 @@ int main()
             menuSelect();
         }
     }
-   // else
+   else
     {
-    //    printf("连续登录失败，程序退出！\n");
+        printf("连续登录失败，程序退出！\n");
     }
 
-    // 程序退出：保存数据至文件（后续迭代完善）
+    //程序退出：保存数据至文件（后续迭代完善）
     saveData();
     return 0;
 }
@@ -167,7 +166,6 @@ int userLogin()
             fgets(tempID, 10, stdin);
         }
     }
-    printf("输入错误次数过多，请稍后尝试。\n");
     return 0;
 }
 
