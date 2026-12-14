@@ -127,6 +127,8 @@ int userLogin()
         printf("请输入密码：\n");
         fgets(password, 20, stdin);
         printf("已完成注册！\n");
+        printf("已自动登录！\n");
+        return 1;
         break;
 
     case 2: break;
