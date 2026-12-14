@@ -133,19 +133,42 @@ int userLogin()
     case 2: break;
     }
 
+    //1.(2)建立临时字符串以进行比对
+    char tempID[10], tempPassword[20];
+   
     // 2. 实现字符串输入功能
     printf("请输入用户名：\n");
-    fgets(ID, 10, stdin);
+    fgets(tempID, 10, stdin);
     printf("请输入密码：\n");
-    fgets(password, 20, stdin);
+    fgets(tempPassword, 20, stdin);
 
     // 3. 使用strcmp完成账号密码校验
-    
     // 4. 返回1=登录成功，0=登录失败
-
-    printf("\n===== 用户登录 =====\n");
-    printf("【功能待完善：请实现字符串登录验证】\n");
-    return 1; // 初始默认放行，方便前期框架调试
+    for (int i = 0;i < 3;i++)
+    {
+        if (strcmp(ID, tempID)==0)
+        {
+            if (strcmp(password, tempPassword) == 0)
+            {
+                printf("\n===== 用户登录 =====\n");
+                return 1;
+            }
+            else
+            {
+                printf("密码错误！请重新输入！\n");
+                printf("请输入密码：\n");
+                fgets(tempPassword, 20, stdin);
+            }
+        }
+        else
+        {
+            printf("用户名错误！请重新输入！\n");
+            printf("请输入用户名：\n");
+            fgets(tempID, 10, stdin);
+        }
+    }
+    printf("输入错误次数过多，请稍后尝试。\n");
+    return 0;
 }
 
 // ====================== 【待学生迭代2】个人信息管理（结构体知识点）======================
