@@ -110,8 +110,16 @@ int userLogin()
 {
     // 【学生开发任务】
     // 1. 定义字符数组存储账号、密码
+    char ID[10], password[20]; 
+
     // 2. 实现字符串输入功能
+    printf("请输入用户名：\n");
+    fgets(ID, 10, stdin);
+    printf("请输入密码：\n");
+    fgets(password, 20, stdin);
+
     // 3. 使用strcmp完成账号密码校验
+    // 
     // 4. 返回1=登录成功，0=登录失败
 
     printf("\n===== 用户登录 =====\n");
