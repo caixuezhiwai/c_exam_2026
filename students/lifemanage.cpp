@@ -106,11 +106,32 @@ void menuSelect()
 // ====================== 【待学生迭代1】登录验证（字符串知识点）======================
 // 实训任务：掌握字符串输入、比较、长度判断
 // 当前状态：空逻辑框架，学生自主编写账号密码校验功能
+
+/*1. 定义字符数组存储账号
+密码定义账号密码为全局变量，以完成账号注册与基本信息的储存*/ 
+char ID[10], password[20];
+
 int userLogin()
 {
     // 【学生开发任务】
-    // 1. 定义字符数组存储账号、密码
-    char ID[10], password[20]; 
+    
+    //1.(1)补充注册选项卡，用于初次登录的账号注册
+    printf("1、注册     2、登录\n");
+    printf("请选择功能编号：\n");
+    int chose;
+    scanf("%d\n", &chose);
+    switch (chose)
+    {
+    case 1:
+        printf("请输入用户名：\n");
+        fgets(ID, 10, stdin);
+        printf("请输入密码：\n");
+        fgets(password, 20, stdin);
+        printf("已完成注册！\n");
+        break;
+
+    case 2: break;
+    }
 
     // 2. 实现字符串输入功能
     printf("请输入用户名：\n");
@@ -119,7 +140,7 @@ int userLogin()
     fgets(password, 20, stdin);
 
     // 3. 使用strcmp完成账号密码校验
-    // 
+    
     // 4. 返回1=登录成功，0=登录失败
 
     printf("\n===== 用户登录 =====\n");
