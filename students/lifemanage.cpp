@@ -20,7 +20,15 @@ int userLogin();
 
 // 待迭代模块2：个人信息管理（结构体知识点）
 void studentInfo();                   
-
+struct student                //定义了结构体student
+{
+    char ID[11];
+    char name[20];
+    char sex[2];
+    char dormitory[20];
+    char phonenumber[12];
+}
+int count_ID = 0;            //统计添加的学生数量
 // 待迭代模块3：校园作息查询（分支+循环知识点）
 void scheduleSearch();                
 
@@ -58,7 +66,7 @@ int main()
     {
         printf("连续登录失败，程序退出！\n");
     }
-
+   
     //程序退出：保存数据至文件（后续迭代完善）
     saveData();
     return 0;
@@ -177,6 +185,7 @@ int userLogin()
 void studentInfo()
 {
     printf("\n===== 个人信息管理 =====\n");
+   
     printf("【功能待完善：请使用结构体实现信息管理】\n");
 }
 
