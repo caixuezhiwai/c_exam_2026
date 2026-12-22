@@ -9,7 +9,6 @@
 #include <string.h>
 #include <stdlib.h>
 #include <time.h>
-#define MAX_STUDENTS 50
 
 // ====================== 第一阶段：基础框架======================
 // 功能函数声明（所有模块预留空白接口，供后续迭代完善）
@@ -29,8 +28,7 @@ struct student                //定义了结构体student
     char dormitory[20];
     char phonenumber[12];
 }
-Student stu[MAX_STUDENTS];      //建立结构数组，存储学生信息
-int count = 0;                 //统计添加的学生数量
+Student stu;      //建立结构，存储学生信息
 // 待迭代模块3：校园作息查询（分支+循环知识点）
 void scheduleSearch();                
 
@@ -194,21 +192,14 @@ void studentInfo()
     switch (choice)
     {
         case 1: 
-        if (count >= MAX_STUDENTS) 
-        {
-            printf("已达上限（最多 %d 人），拒绝录入！\n", MAX_STUDENTS);
-            continue;
-        }
-
         printf("请输入学号 姓名 性别 宿舍 联系电话（空格隔开）:\n");
         scanf("%s %s %s %s %s",
-            stu[count].id,
-            stu[count].name,
-            stu[count].gender,
-            stu[count].dorm,
-            stu[count].phone);
-        count++;
-        printf("录入成功！当前已录入 %d 人。\n", count);
+            stu.id,
+            stu.name,
+            stu.gender,
+            stu.dorm,
+            stu.phone);
+        printf("录入成功！当前已录入\n");
         break;
     }
 }
