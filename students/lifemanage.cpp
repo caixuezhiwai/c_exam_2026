@@ -28,7 +28,7 @@ struct student                //定义了结构体student
     char dormitory[20];
     char phonenumber[12];
 }
-Student stu;      //建立结构，存储学生信息
+Student stu = {"未录入信息，请先录入！","未录入信息，请先录入！","未录入信息，请先录入！","未录入信息，请先录入！","未录入信息，请先录入！"};      //建立结构，存储学生信息
 // 待迭代模块3：校园作息查询（分支+循环知识点）
 void scheduleSearch();                
 
@@ -202,8 +202,8 @@ void studentInfo()
         printf("录入成功！当前已录入\n");
         break;
         case 2:  
-            printf("以下是该账号的信息：学号 姓名 性别 宿舍 联系电话（空格隔开)");
-            printf("%s %s %s %s %s",
+            printf("以下是该账号的信息：");
+            printf("学号：%s\n 姓名：%s \n性别：%s \n宿舍：%s \n联系电话：%s",
                 stu.ID,
                 stu.name,
                 stu.sex,
