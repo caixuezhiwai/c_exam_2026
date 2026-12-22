@@ -186,7 +186,7 @@ void studentInfo()
 {
     printf("\n===== 个人信息管理 =====\n");
     int choice；
-    printf("1. 录入    2.查看   3.修改\n");
+    printf("1. 录入    2.查看   3.修改   4.退出\n");
     printf("请选择: ");
     scanf("%d", &choice);
     switch (choice)
@@ -212,7 +212,7 @@ void studentInfo()
             break;
         case 3:  
             printf("请选择要修改的信息:\n");
-            printf("1.学号 2.姓名 3.性别 4.宿舍 5.联系电话\n");
+            printf("1.学号 2.姓名 3.性别 4.宿舍 5.联系电话  6.退出\n");
             scanf("%d", &choice);
             switch (choice)
             {
@@ -241,7 +241,11 @@ void studentInfo()
                 scanf("%s", &stu.phonenumber);
                 printf("修改成功！\n");
                 break;
+            case 6:  
+                break;
             }
+        case 4:  
+            return;
     }
 }
 
