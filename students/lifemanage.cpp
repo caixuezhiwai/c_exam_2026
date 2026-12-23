@@ -31,7 +31,7 @@ struct student                //定义了结构体student
 Student stu = {"未录入信息，请先录入！","未录入信息，请先录入！","未录入信息，请先录入！","未录入信息，请先录入！","未录入信息，请先录入！"};      //建立结构，存储学生信息
 // 待迭代模块3：校园作息查询（分支+循环知识点）
 void scheduleSearch();                
-
+int daycount = 0;
 // 待迭代模块4：每日打卡签到（循环计数知识点）
 void dailySign();                     
 
@@ -255,7 +255,14 @@ void studentInfo()
 void scheduleSearch()
 {
     printf("\n===== 校园作息查询 =====\n");
-    printf("【功能待完善：请使用分支循环实现作息查询】\n");
+    printf("已打卡%d 天，是否打卡？【y/n】\n"，daycount);
+    cahr choice;
+    switch (choice)
+    {
+    case y:  daycount++;  printf("打卡成功！\n");  break;
+    case n: break;
+    }
+   
 }
 
 // ====================== 【待学生迭代4】每日打卡签到（循环计数知识点）======================
