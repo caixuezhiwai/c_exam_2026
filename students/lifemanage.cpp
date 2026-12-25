@@ -278,6 +278,7 @@ void dailySign()
 void scoreManage()
 {
     printf("\n===== 班级成绩管理 =====\n");
+    printf("用于人为创建合并冲突\n");
     printf("【功能待完善：请使用数组实现成绩录入、统计、排序】\n");
 }
 
