@@ -264,12 +264,12 @@ void scheduleSearch()
 void dailySign()
 {
     printf("\n===== 每日打卡签到 =====\n");
-    printf("已打卡%d 天，是否打卡？【y/n】\n"，daycount);
+    printf("已打卡%d 天，是否打卡？【y/n】\n",daycount);
     char choice;
     scanf("%c", &choice);
     switch (choice)
     {
-    case y:  daycount++;  printf("打卡成功！\n");  break;
+    case y: daycount++;  printf("打卡成功！\n");  break;
     case n: break;
     }
 }
@@ -362,25 +362,41 @@ void defenseDraw()
 void loadData()
 {
     // 程序启动读取文件数据
+    FILE* fp = fopen("data.dat", "rb");   // rb: 二进制读
+    if (fp == NULL) {
+        // 第一次运行还没有存档，不算错误
+        printf("未找到存档文件，按首次运行处理。\n");
+        return 0;
+    }
+
+    
+    fread(&g_struct, sizeof(stu), 1, fp);    // 学生信息
+    fread(&g_int, sizeof(daycount), 1, fp);    // 打卡天数
+    fread(g_arr1, sizeof(ID), 1, fp);    // 账号ID
+    fread(g_arr2, sizeof(password), 1, fp);    // 账号密码
+    
+
+    fclose(fp);
+    printf("数据已从 data.dat 加载\n");
+    return 1;
 }
 
 void saveData()
 {
-    FILE* fp = fopen("data.txt", "w");
+    FILE* fp = fopen("data.dat", "wb");   // wb: 二进制覆盖写
     if (fp == NULL) {
-        printf("文件打开失败，无法导出数据！\n");
+        printf("保存失败：无法打开文件！\n");
         return 0;
-    }   
-    fprintf(fp, "%d\n",1);   
-    {
-       
-        fprintf(fp, "%s %s %f\n",
-            stu.ID,        
-            stu.name,      
-        );
     }
+
    
+    fwrite(&g_struct, sizeof(stu), 1, fp);   // 学生信息
+    fwrite(&g_int, sizeof(daycount), 1, fp);   // 打卡天数
+    fwrite(g_arr1, sizeof(ID), 1, fp);   // 账号ID
+    fwrite(g_arr2, sizeof(password), 1, fp);   // 账号密码
+  
+
     fclose(fp);
-    printf("数据已成功导出到 data.txt\n");
+    printf("数据已保存到 data.dat\n");
     return 1;
 }
