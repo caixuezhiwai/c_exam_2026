@@ -255,13 +255,7 @@ void studentInfo()
 void scheduleSearch()
 {
     printf("\n===== 校园作息查询 =====\n");
-    printf("已打卡%d 天，是否打卡？【y/n】\n"，daycount);
-    cahr choice;
-    switch (choice)
-    {
-    case y:  daycount++;  printf("打卡成功！\n");  break;
-    case n: break;
-    }
+    
    
 }
 
@@ -270,16 +264,64 @@ void scheduleSearch()
 void dailySign()
 {
     printf("\n===== 每日打卡签到 =====\n");
-    printf("【功能待完善：请实现打卡与循环计数统计】\n");
+    printf("已打卡%d 天，是否打卡？【y/n】\n"，daycount);
+    char choice;
+    scanf("%c", &choice);
+    switch (choice)
+    {
+    case y:  daycount++;  printf("打卡成功！\n");  break;
+    case n: break;
+    }
 }
 
 // ====================== 【待学生迭代5】班级成绩管理（数组+算法知识点）======================
 // 实训任务：掌握数组存储、遍历、排序、查询基础算法
+int score[50] = {0};
 void scoreManage()
 {
     printf("\n===== 班级成绩管理 =====\n");
-    printf("用于人为创建合并冲突\n");
-    printf("【功能待完善：请使用数组实现成绩录入、统计、排序】\n");
+
+    printf("请选择功能：1.录入 2.统计  3.排序\n");
+    int choice;    scanf("%d", &choice);
+    switch (choice)
+    {
+    case 1:
+        printf("请输入要录入的成绩数量\n");
+        int num;
+        scanf("%d", &num);
+        for (int i = 0;i < num;i++)
+        {
+            scanf("%d", &score[i]);
+        }
+        break;
+    case  2:
+        int max= score[0], min= score[0];
+        for (int i = 1;i < num;i++)
+        {
+            score[i] > max ? max = score[i] : ;
+            score[i] < min ? min = score[i] : ;
+        }
+        printf("最高分为%d，最低分为%d\n",max,min);
+        break;
+    case 3:
+        for (int i=num;>0;i--)
+        {
+            for (int j=0;j<i;j++)
+            {
+                if (score[j] > score[j] < score[j + 1])
+                {
+                    int temp = score[j];
+                    score[j] = score[j + 1];
+                    score[j + 1] = temp;
+                }
+            }
+        }
+        printf("排序后的成绩如下：\n");
+        for (int i = 0;i < num;i++)
+        {
+            printf("%d ", score[i]);
+        }
+    }
 }
 
 // ====================== 【待学生迭代6】答辩抽签排序（随机数算法知识点）======================
