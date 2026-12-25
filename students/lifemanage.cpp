@@ -366,5 +366,21 @@ void loadData()
 
 void saveData()
 {
-    // 程序退出保存数据到文件
+    FILE* fp = fopen("data.txt", "w");
+    if (fp == NULL) {
+        printf("文件打开失败，无法导出数据！\n");
+        return 0;
+    }   
+    fprintf(fp, "%d\n",1);   
+    {
+       
+        fprintf(fp, "%s %s %f\n",
+            stu.ID,        
+            stu.name,      
+        );
+    }
+   
+    fclose(fp);
+    printf("数据已成功导出到 data.txt\n");
+    return 1;
 }
