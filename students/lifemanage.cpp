@@ -329,8 +329,32 @@ void scoreManage()
 void defenseDraw()
 {
     printf("\n===== 答辩随机抽签 =====\n");
-    printf("【功能待完善：请实现随机数抽签排序功能】\n");
-    
+    int n;
+    printf("请输入参加答辩的学生人数: ");
+    scanf("%d", &n);
+
+    int order[100];   // 保存答辩顺序，人数不超过100
+
+    for (int i = 0; i < n; i++) {
+        order[i] = i + 1;
+    }
+
+    srand((unsigned int)time(NULL));
+
+    // 3. 洗牌算法：从后往前，每个位置与前面随机位置交换
+    for (int i = n - 1; i > 0; i--) {
+        int j = rand() % (i + 1); // 生成 [0, i] 之间的随机下标
+        int temp = order[i];
+        order[i] = order[j];
+        order[j] = temp;
+    }
+
+    printf("答辩顺序为:\n");
+    for (int i = 0; i < n; i++) {
+        printf("第%d位: 学生%d号\n", i + 1, order[i]);
+    }
+    return 0;
+   
 }
 
 // ====================== 【待学生迭代7】文件读写（文件操作知识点）======================
